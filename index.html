@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f7f8">
+  <title>Data Pasien | Klinik Sehat</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Klinik Sehat, beranda">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>Klinik<span class="brand-light">Sehat</span></span>
+      </a>
+      <div class="topbar-info">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Sistem pencatatan pasien</span>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="page-heading" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">MANAJEMEN KLINIK</p>
+          <h1 id="page-title">Data Pasien</h1>
+          <p class="page-description">Kelola informasi dan catatan pasien klinik Anda.</p>
+        </div>
+        <div class="date-chip">
+          <span class="date-icon" aria-hidden="true">◷</span>
+          <span id="current-date"></span>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Ringkasan pasien">
+        <article class="stat-card stat-total">
+          <div class="stat-topline">
+            <span class="stat-label">Total Pasien</span>
+            <span class="stat-icon" aria-hidden="true">♧</span>
+          </div>
+          <p class="stat-number" id="total-patients">0</p>
+          <p class="stat-note">Pasien terdaftar</p>
+        </article>
+        <article class="stat-card">
+          <div class="stat-topline">
+            <span class="stat-label">Pasien Laki-laki</span>
+            <span class="stat-icon icon-blue" aria-hidden="true">♂</span>
+          </div>
+          <p class="stat-number" id="male-patients">0</p>
+          <p class="stat-note">Dari total pasien</p>
+        </article>
+        <article class="stat-card">
+          <div class="stat-topline">
+            <span class="stat-label">Pasien Perempuan</span>
+            <span class="stat-icon icon-rose" aria-hidden="true">♀</span>
+          </div>
+          <p class="stat-number" id="female-patients">0</p>
+          <p class="stat-note">Dari total pasien</p>
+        </article>
+      </section>
+
+      <section class="panel form-panel" aria-labelledby="form-title">
+        <div class="section-heading">
+          <div class="section-icon" aria-hidden="true">＋</div>
+          <div>
+            <h2 id="form-title">Tambah Pasien</h2>
+            <p>Lengkapi informasi pasien baru di bawah ini.</p>
+          </div>
+        </div>
+        <form id="patient-form">
+          <div class="form-grid">
+            <div class="field">
+              <label for="medical-record">No. Rekam Medis <span aria-hidden="true">*</span></label>
+              <input id="medical-record" name="medicalRecord" type="text" placeholder="Contoh: RM-00124" required autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="patient-name">Nama Lengkap <span aria-hidden="true">*</span></label>
+              <input id="patient-name" name="name" type="text" placeholder="Masukkan nama pasien" required autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="birth-date">Tanggal Lahir <span aria-hidden="true">*</span></label>
+              <input id="birth-date" name="birthDate" type="date" required>
+            </div>
+            <div class="field">
+              <label for="gender">Jenis Kelamin <span aria-hidden="true">*</span></label>
+              <select id="gender" name="gender" required>
+                <option value="" disabled selected>Pilih jenis kelamin</option>
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+              </select>
+            </div>
+            <div class="field field-full">
+              <label for="complaint">Keluhan <span aria-hidden="true">*</span></label>
+              <textarea id="complaint" name="complaint" rows="3" placeholder="Jelaskan keluhan pasien..." required></textarea>
+            </div>
+          </div>
+          <div class="form-footer">
+            <p class="required-note"><span aria-hidden="true">*</span> Wajib diisi</p>
+            <button class="primary-button" type="submit">
+              <span aria-hidden="true">＋</span> Simpan Data Pasien
+            </button>
+          </div>
+          <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="panel table-panel" aria-labelledby="table-title">
+        <div class="table-heading">
+          <div>
+            <h2 id="table-title">Daftar Pasien</h2>
+            <p>Informasi pasien yang telah terdaftar.</p>
+          </div>
+          <span id="patient-count" class="count-badge">0 pasien</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">NO. RM</th>
+                <th scope="col">NAMA PASIEN</th>
+                <th scope="col">TANGGAL LAHIR</th>
+                <th scope="col">JENIS KELAMIN</th>
+                <th scope="col">KELUHAN</th>
+                <th scope="col"><span class="sr-only">Aksi</span></th>
+              </tr>
+            </thead>
+            <tbody id="patient-list"></tbody>
+          </table>
+          <div id="empty-state" class="empty-state">
+            <span class="empty-icon" aria-hidden="true">▤</span>
+            <p class="empty-title">Belum ada data pasien</p>
+            <p>Data pasien yang Anda tambahkan akan tampil di sini.</p>
+          </div>
+        </div>
+      </section>
+      <footer class="page-footer">© <span id="current-year"></span> Klinik Sehat <span aria-hidden="true">·</span> Aplikasi demo pencatatan pasien</footer>
+    </main>
+  </div>
+</body>
+</html>
